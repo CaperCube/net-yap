@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://bxph2l53bjq2y"]
+
+[ext_resource type="Texture2D" uid="uid://dpxiyi6lmqexh" path="res://games/platformer/fx/Puff_Small_fx.png" id="1_hkm1t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glcnt"]
+atlas = ExtResource("1_hkm1t")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h73xe"]
+atlas = ExtResource("1_hkm1t")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6hwy"]
+atlas = ExtResource("1_hkm1t")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d18yq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glcnt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h73xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6hwy")
+}],
+"loop": false,
+"name": &"puff",
+"speed": 12.0
+}]
+
+[node name="PuffSmallEffect" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_d18yq")
+animation = &"puff"
+autoplay = "puff"
+frame_progress = 1.0
+
+[connection signal="animation_finished" from="." to="." method="queue_free"]

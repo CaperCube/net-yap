@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://4updoxj2sx44"]
+
+[ext_resource type="Texture2D" uid="uid://dsebt7dslddpl" path="res://games/platformer/fx/Bones_fx.png" id="1_hmjqa"]
+[ext_resource type="Script" uid="uid://gm454vlno4w4" path="res://games/platformer/fx/bone_fx.gd" id="2_cdg7r"]
+
+[node name="BoneEffect" type="Sprite2D"]
+texture = ExtResource("1_hmjqa")
+hframes = 4
+script = ExtResource("2_cdg7r")
+spin = 5.0

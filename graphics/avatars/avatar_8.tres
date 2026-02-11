@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dvhqqjsch3jt8"]
+
+[ext_resource type="Texture2D" uid="uid://dtnpwsxo4mqap" path="res://graphics/NetYap_UI.png" id="1_01gee"]
+
+[resource]
+atlas = ExtResource("1_01gee")
+region = Rect2(114, 98, 12, 12)

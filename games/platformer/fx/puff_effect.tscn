@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://c5ka1j1g3g8w6"]
+
+[ext_resource type="Texture2D" uid="uid://cyeg32rsliyuo" path="res://games/platformer/fx/Puff_fx.png" id="1_wdq0f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ju3xv"]
+atlas = ExtResource("1_wdq0f")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1cmb"]
+atlas = ExtResource("1_wdq0f")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yh8bf"]
+atlas = ExtResource("1_wdq0f")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1moe"]
+atlas = ExtResource("1_wdq0f")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d18yq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ju3xv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1cmb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yh8bf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1moe")
+}],
+"loop": false,
+"name": &"puff",
+"speed": 12.0
+}]
+
+[node name="PuffEffect" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_d18yq")
+animation = &"puff"
+autoplay = "puff"
+
+[connection signal="animation_finished" from="." to="." method="queue_free"]

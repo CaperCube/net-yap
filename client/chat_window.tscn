@@ -1,0 +1,886 @@
+[gd_scene format=4 uid="uid://bmvcb3d724jqm"]
+
+[ext_resource type="Theme" uid="uid://ca706cq4qaog0" path="res://themes/xp/xp_theme.tres" id="1_5nw21"]
+[ext_resource type="Script" uid="uid://covtufko4wf5f" path="res://client/connection.gd" id="2_ayg2e"]
+[ext_resource type="Texture2D" uid="uid://dtnpwsxo4mqap" path="res://graphics/NetYap_UI.png" id="3_insv4"]
+[ext_resource type="Script" uid="uid://cnd1dw5ipg66e" path="res://client/window_drag_area.gd" id="4_ayg2e"]
+[ext_resource type="Script" uid="uid://bcsfd5hrfo85" path="res://client/ui_manager.gd" id="4_c1l6l"]
+[ext_resource type="Script" uid="uid://cf3o7crdnpukv" path="res://client/scroll_container.gd" id="4_yf6hy"]
+[ext_resource type="Script" uid="uid://c3ji1mg47ijqb" path="res://client/version_num.gd" id="5_j6101"]
+[ext_resource type="Script" uid="uid://dtmhvdime56dn" path="res://client/message_input.gd" id="5_ut5kd"]
+[ext_resource type="Script" uid="uid://cmpm8yo4pbk43" path="res://client/drawing_area.gd" id="6_sb62e"]
+[ext_resource type="Texture2D" uid="uid://b34iokwn3y76f" path="res://graphics/avatars/avatar_0.tres" id="6_yf6hy"]
+[ext_resource type="StyleBox" uid="uid://bdhcdvjbrfyg6" path="res://themes/xp/chat_label_white_left.tres" id="7_ut5kd"]
+[ext_resource type="TileSet" uid="uid://46v5ch8kb4bn" path="res://games/platformer/tiles/platformer_tiles.tres" id="9_5equy"]
+[ext_resource type="Script" uid="uid://dskuele17mq0s" path="res://client/ui_scale_button.gd" id="10_g7mef"]
+[ext_resource type="Script" uid="uid://bwhlbmumg83as" path="res://client/window_resize_area.gd" id="10_j6101"]
+[ext_resource type="PackedScene" uid="uid://dssi0pew7aor5" path="res://games/platformer/player_agent.tscn" id="10_jtsrs"]
+[ext_resource type="AudioStream" uid="uid://b5axsb1s1xy1t" path="res://sounds/Text_Pop_1.wav" id="12_mklja"]
+[ext_resource type="AudioStream" uid="uid://bcdf1s6kt6bvt" path="res://sounds/Text_PopDown_Send_1.wav" id="13_rb0ds"]
+[ext_resource type="AudioStream" uid="uid://d23xm16k1r5gk" path="res://sounds/Text_PopDown_Receive_1.wav" id="14_f4fr6"]
+[ext_resource type="AudioStream" uid="uid://c2dpnnv7m0dij" path="res://sounds/Text_InProg_1.wav" id="15_rb0ds"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mwmxg"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 16.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+axis_stretch_horizontal = 1
+region_rect = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hldr7"]
+atlas = ExtResource("3_insv4")
+region = Rect2(50, 2, 12, 12)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xdggk"]
+font_size = 8
+shadow_size = 0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hldr7"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(82, 18, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xdggk"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(82, 34, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ut5kd"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(82, 18, 12, 12)
+modulate_color = Color(1.0789914, 1.0789914, 1.0789914, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i3afb"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(82, 18, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtsrs"]
+atlas = ExtResource("3_insv4")
+region = Rect2(77, 5, 6, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8f1l"]
+atlas = ExtResource("3_insv4")
+region = Rect2(85, 5, 6, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayg2e"]
+atlas = ExtResource("3_insv4")
+region = Rect2(93, 5, 6, 6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lke18"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(98, 18, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8f1l"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(98, 34, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j6101"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(98, 18, 12, 12)
+modulate_color = Color(1.0789914, 1.0789914, 1.0789914, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8trh"]
+atlas = ExtResource("3_insv4")
+region = Rect2(101, 5, 6, 6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5uhlx"]
+font_color = Color(1, 0, 0, 1)
+outline_size = 4
+shadow_size = 0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vb1hb"]
+atlas = ExtResource("3_insv4")
+region = Rect2(68, 5, 8, 6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5nw21"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(50, 18, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ayg2e"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(50, 34, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_insv4"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(50, 18, 12, 12)
+modulate_color = Color(1.0789914, 1.0789914, 1.0789914, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yf6hy"]
+texture = ExtResource("3_insv4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(50, 18, 12, 12)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_ut5kd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6101"]
+atlas = ExtResource("3_insv4")
+region = Rect2(114, 50, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7mef"]
+atlas = ExtResource("3_insv4")
+region = Rect2(114, 2, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v27p0"]
+atlas = ExtResource("3_insv4")
+region = Rect2(114, 18, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spqll"]
+atlas = ExtResource("3_insv4")
+region = Rect2(114, 34, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mklja"]
+atlas = ExtResource("3_insv4")
+region = Rect2(114, 66, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rb0ds"]
+atlas = ExtResource("3_insv4")
+region = Rect2(114, 82, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4fr6"]
+atlas = ExtResource("3_insv4")
+region = Rect2(98, 82, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb62e"]
+atlas = ExtResource("3_insv4")
+region = Rect2(98, 98, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1l6l"]
+atlas = ExtResource("3_insv4")
+region = Rect2(114, 98, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uhlx"]
+atlas = ExtResource("3_insv4")
+region = Rect2(98, 114, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5equy"]
+atlas = ExtResource("3_insv4")
+region = Rect2(114, 114, 12, 12)
+
+[node name="ChatWindow" type="Control" unique_id=1887275291]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_5nw21")
+
+[node name="Connection" type="Node" parent="." unique_id=72504090]
+unique_name_in_owner = true
+script = ExtResource("2_ayg2e")
+default_server = "localhost:80"
+
+[node name="Frame" type="Panel" parent="." unique_id=1536860524 node_paths=PackedStringArray("app_area", "settings_area")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_mwmxg")
+script = ExtResource("4_c1l6l")
+app_area = NodePath("WindowContainer/AppZone/MarginContainer/AppArea")
+settings_area = NodePath("WindowContainer/AppZone/MarginContainer/SettingsArea")
+
+[node name="WindowContainer" type="VBoxContainer" parent="Frame" unique_id=697960870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AppBar" type="HBoxContainer" parent="Frame/WindowContainer" unique_id=1772225462 node_paths=PackedStringArray("app")]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+script = ExtResource("4_ayg2e")
+app = NodePath("../../../Connection")
+
+[node name="MarginContainer" type="MarginContainer" parent="Frame/WindowContainer/AppBar" unique_id=143387808]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="TitleBar" type="HBoxContainer" parent="Frame/WindowContainer/AppBar/MarginContainer" unique_id=1708563802]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Logo" type="TextureRect" parent="Frame/WindowContainer/AppBar/MarginContainer/TitleBar" unique_id=651732614]
+layout_mode = 2
+texture = SubResource("AtlasTexture_hldr7")
+
+[node name="SpacerLeft" type="Control" parent="Frame/WindowContainer/AppBar/MarginContainer/TitleBar" unique_id=1086943876]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+
+[node name="AppName" type="Label" parent="Frame/WindowContainer/AppBar/MarginContainer/TitleBar" unique_id=1373342572]
+layout_mode = 2
+size_flags_vertical = 1
+text = "NetYap"
+label_settings = SubResource("LabelSettings_xdggk")
+vertical_alignment = 2
+
+[node name="Devider" type="Label" parent="Frame/WindowContainer/AppBar/MarginContainer/TitleBar" unique_id=433911405]
+layout_mode = 2
+size_flags_vertical = 1
+text = " | "
+label_settings = SubResource("LabelSettings_xdggk")
+vertical_alignment = 2
+
+[node name="VersionNum" type="Label" parent="Frame/WindowContainer/AppBar/MarginContainer/TitleBar" unique_id=1829925722]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "ver X.X"
+label_settings = SubResource("LabelSettings_xdggk")
+vertical_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("5_j6101")
+
+[node name="ButtonBar" type="HBoxContainer" parent="Frame/WindowContainer/AppBar/MarginContainer" unique_id=932492834]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+alignment = 2
+
+[node name="CanvasButton" type="Button" parent="Frame/WindowContainer/AppBar/MarginContainer/ButtonBar" unique_id=697140538]
+layout_mode = 2
+tooltip_text = "Drawing Board"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_hldr7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xdggk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ut5kd")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_i3afb")
+icon = SubResource("AtlasTexture_jtsrs")
+
+[node name="MenuButton" type="Button" parent="Frame/WindowContainer/AppBar/MarginContainer/ButtonBar" unique_id=1199559435]
+layout_mode = 2
+tooltip_text = "Settings"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_hldr7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xdggk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ut5kd")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_i3afb")
+icon = SubResource("AtlasTexture_k8f1l")
+
+[node name="MinimizeButton" type="Button" parent="Frame/WindowContainer/AppBar/MarginContainer/ButtonBar" unique_id=348090177]
+layout_mode = 2
+tooltip_text = "Minimize"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_hldr7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xdggk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ut5kd")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_i3afb")
+icon = SubResource("AtlasTexture_ayg2e")
+
+[node name="CloseButton" type="Button" parent="Frame/WindowContainer/AppBar/MarginContainer/ButtonBar" unique_id=94003796]
+layout_mode = 2
+tooltip_text = "Close application"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_lke18")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k8f1l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j6101")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_lke18")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_lke18")
+theme_override_styles/focus = SubResource("StyleBoxTexture_lke18")
+icon = SubResource("AtlasTexture_w8trh")
+
+[node name="AppZone" type="HBoxContainer" parent="Frame/WindowContainer" unique_id=917413417]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Frame/WindowContainer/AppZone" unique_id=606120350]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="AppArea" type="VBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer" unique_id=269733116]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DrawingArea" type="Panel" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea" unique_id=814302762 node_paths=PackedStringArray("ui_manager")]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("6_sb62e")
+ui_manager = NodePath("../../../../..")
+
+[node name="MarginContainer" type="MarginContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/DrawingArea" unique_id=759816459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="ArtBoard" type="ScrollContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/DrawingArea/MarginContainer" unique_id=1232663875]
+layout_mode = 2
+
+[node name="BG" type="ColorRect" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/DrawingArea/MarginContainer/ArtBoard" unique_id=2140602041]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/DrawingArea/MarginContainer/ArtBoard" unique_id=148042058]
+tile_map_data = PackedByteArray("AAAAAAAAAAAVAAMAAAAAAAEAAAAbAAQAAAAAAAIAAAAbAAQAAAAAAAMAAAAbAAQAAAAAAAQAAAAbAAQAAAAAAAUAAAAbAAQAAAAAAAYAAAAbAAQAAAAAAAcAAAAbAAQAAAAAAAgAAAAbAAQAAAAAAAkAAAAbAAQAAAAAAAoAAAAbAAQAAAAAAAsAAAAbAAQAAAAAAAwAAAAbAAQAAAAAAA0AAAAbAAQAAAAAAA4AAAAbAAQAAAAAAA8AAAAbAAQAAAAAABAAAAAbAAQAAAAAABEAAAAbAAQAAAAAABIAAAAbAAQAAAAAABMAAAAVAAQAAAABAAAAAAAZAAUAAAACAAAAAAAZAAUAAAADAAAAAAAZAAUAAAAEAAAAAAAZAAUAAAAFAAAAAAAZAAUAAAAGAAAAAAAZAAUAAAAHAAAAAAAZAAUAAAAIAAAAAAAZAAUAAAAJAAAAAAAXAAMAAAAJAAEAAAAbAAQAAAAJAAIAAAAbAAQAAAAJAAMAAAAbAAQAAAAJAAQAAAAbAAQAAAAJAAUAAAAbAAQAAAAJAAYAAAAbAAQAAAAJAAcAAAAbAAQAAAAJAAgAAAAbAAQAAAAJAAkAAAAbAAQAAAAJAAoAAAAbAAQAAAAJAAsAAAAbAAQAAAAJAAwAAAAbAAQAAAAJAA0AAAAbAAQAAAAJAA4AAAAbAAQAAAAJAA8AAAAbAAQAAAAJABAAAAAbAAQAAAAJABEAAAAbAAQAAAAJABIAAAAbAAQAAAAJABMAAAAXAAQAAAABABMAAAAZAAUAAAACABMAAAAZAAUAAAADABMAAAAZAAUAAAAEABMAAAAZAAUAAAAFABMAAAAZAAUAAAAGABMAAAAZAAUAAAAHABMAAAAZAAUAAAAIABMAAAAZAAUAAAAAABQAAAAbAAQAAAAAABUAAAAbAAQAAAAAABYAAAAbAAQAAAABABQAAAAcAAMAAAABABUAAAAcAAMAAAABABYAAAAcAAMAAAACABQAAAAcAAMAAAACABUAAAAcAAMAAAACABYAAAAcAAMAAAADABQAAAAcAAMAAAADABUAAAAcAAMAAAADABYAAAAcAAMAAAAEABQAAAAcAAMAAAAEABUAAAAcAAMAAAAEABYAAAAcAAMAAAAFABQAAAAcAAMAAAAFABUAAAAcAAMAAAAFABYAAAAcAAMAAAAGABQAAAAcAAMAAAAGABUAAAAcAAMAAAAGABYAAAAcAAMAAAAHABQAAAAcAAMAAAAHABUAAAAcAAMAAAAHABYAAAAcAAMAAAAIABQAAAAcAAMAAAAIABUAAAAcAAMAAAAIABYAAAAcAAMAAAAJABQAAAAbAAQAAAAJABUAAAAbAAQAAAAJABYAAAAbAAQAAAABAA8AAAAZAAUAAAACAA8AAAAZAAUAAAADAA8AAAAZAAUAAAAEAA8AAAAZAAUAAAAFAA8AAAAZAAUAAAAGAA8AAAAZAAUAAAAHAA8AAAAaAAUAAAAIAA8AAAAdAAYAAAAIABIAAAAdAAYAAAAIABAAAAAdAAYAAAAIABEAAAAdAAYAAAACAAsAAAAYAAUAAAADAAsAAAAZAAUAAAAEAAsAAAAZAAUAAAAFAAsAAAAZAAUAAAAGAAsAAAAZAAUAAAAHAAsAAAAZAAUAAAAIAAsAAAAZAAUAAAABAA4AAAAfAAYAAAABAA0AAAAfAAYAAAABAAwAAAAfAAYAAAABAAsAAAAfAAYAAAAIAAoAAAAdAAYAAAAIAAkAAAAdAAYAAAAIAAgAAAAdAAYAAAAIAAcAAAAdAAYAAAAHAAcAAAAaAAUAAAABAAcAAAAZAAUAAAACAAcAAAAZAAUAAAADAAcAAAAZAAUAAAAEAAcAAAAZAAUAAAAFAAcAAAAZAAUAAAAGAAcAAAAZAAUAAAACAAMAAAAYAAUAAAADAAMAAAAZAAUAAAAEAAMAAAAZAAUAAAAFAAMAAAAZAAUAAAAGAAMAAAAZAAUAAAAHAAMAAAAZAAUAAAAIAAMAAAAZAAUAAAABAAMAAAAfAAYAAAABAAQAAAAfAAYAAAABAAUAAAAfAAYAAAABAAYAAAAfAAYAAAAEABIAAAAdAAMAAAAFABEAAAAdAAMAAAAFABIAAAAdAAMAAAAGABIAAAAdAAMAAAABABIAAAAdAAMAAAADAA4AAAAdAAQAAAAFAA4AAAAfAAQAAAAGAA4AAAAdAAUAAAAEAA4AAAAeAAQAAAAEAA0AAAAdAAUAAAAHAAwAAAAfAAUAAAADAAoAAAAVAAYAAAAEAAoAAAAWAAYAAAAFAAkAAAAVAAYAAAAFAAoAAAAVAAcAAAAGAAkAAAAWAAYAAAAGAAoAAAAaAAAAAAAHAAkAAAAXAAAAAAAHAAoAAAAXAAEAAAAFAAUAAAADABwAAAAGAAUAAAADABoAAAAHAAUAAAAEABwAAAAHAAQAAAADABsAAAAIAAQAAAAEABoAAAAFAAQAAAAFABsAAAADAAYAAAAEABsAAAACAAYAAAADABsAAAADAAQAAAADABwAAAAEAAQAAAAEABoAAAAGAAQAAAAEABwAAAAEAAEAAAAHAAUAAAAFAAEAAAAIAAUAAAAGAAEAAAAIAAUAAAAHAAEAAAANAAMAAAAIAAEAAAAIAAQAAAAIAAIAAAAIAAQAAAAHAAIAAAAHAAQAAAAIAAwAAAAQAAIAAAAGAAwAAAAOAAIAAAACAAgAAAAXAAIAAAABAAgAAAAWAAIAAAABABEAAAAdAAMAAAA=")
+tile_set = ExtResource("9_5equy")
+
+[node name="player_agent" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/DrawingArea/MarginContainer/ArtBoard" unique_id=1372174357 node_paths=PackedStringArray("drawing_area") instance=ExtResource("10_jtsrs")]
+position = Vector2(47, 296)
+drawing_area = NodePath("../../..")
+
+[node name="Label" type="Label" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/DrawingArea" unique_id=697905830]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "UNFINISHED!"
+label_settings = SubResource("LabelSettings_5uhlx")
+
+[node name="MessageArea" type="Panel" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea" unique_id=304360018]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="MarginContainer" type="MarginContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea" unique_id=466878546]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer" unique_id=1948238379]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("4_yf6hy")
+
+[node name="MarginContainer" type="MarginContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer" unique_id=78496287]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="MessageContainer" type="VBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer" unique_id=1513064522]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="test_message" type="HBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer" unique_id=997146654]
+visible = false
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer/test_message" unique_id=1173441101]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer/test_message/Control" unique_id=1768263915]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_right = 12.0
+grow_vertical = 0
+texture = ExtResource("6_yf6hy")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer/test_message" unique_id=1994784755]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("7_ut5kd")
+bbcode_enabled = true
+text = "CaperCube: Test
+another test
+test 3"
+fit_content = true
+scroll_active = false
+
+[node name="test_message2" type="HBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer" unique_id=1819668942]
+visible = false
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer/test_message2" unique_id=1281863673]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer/test_message2/Control" unique_id=1052667478]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_right = 12.0
+grow_vertical = 0
+texture = ExtResource("6_yf6hy")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer/test_message2" unique_id=697731480]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("7_ut5kd")
+bbcode_enabled = true
+text = "CaperCube: Test
+another test
+test 3
+a long long time ago in a galaxy far away
+Naboo was under an attack"
+fit_content = true
+scroll_active = false
+
+[node name="test_message3" type="HBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer" unique_id=2131821451]
+visible = false
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer/test_message3" unique_id=1489354985]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer/test_message3/Control" unique_id=1298013186]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_right = 12.0
+grow_vertical = 0
+texture = ExtResource("6_yf6hy")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/MessageArea/MarginContainer/ScrollContainer/MarginContainer/MessageContainer/test_message3" unique_id=1001265705]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("7_ut5kd")
+bbcode_enabled = true
+text = "CaperCube: Test
+another test
+test 3"
+fit_content = true
+scroll_active = false
+
+[node name="AuthorContainer" type="HBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea" unique_id=1230212315]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="MessageEdit" type="LineEdit" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/AuthorContainer" unique_id=1734107268 node_paths=PackedStringArray("connection")]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Aa"
+keep_editing_on_text_submit = true
+script = ExtResource("5_ut5kd")
+connection = NodePath("../../../../../../../Connection")
+
+[node name="SendButton" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/AppArea/AuthorContainer" unique_id=16061975]
+layout_mode = 2
+tooltip_text = "Send message"
+focus_mode = 0
+icon = SubResource("AtlasTexture_vb1hb")
+icon_alignment = 1
+
+[node name="SettingsArea" type="VBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer" unique_id=1413402918]
+visible = false
+layout_mode = 2
+
+[node name="SettingsContainer" type="Panel" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea" unique_id=1122680592]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer" unique_id=145028997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 2
+
+[node name="SettingsScroll" type="ScrollContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer" unique_id=14530786]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll" unique_id=1003015445]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer" unique_id=565989005]
+layout_mode = 2
+
+[node name="ConnectionSection" type="VBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer" unique_id=313289647]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ConnectionSection" unique_id=492902785]
+layout_mode = 2
+text = "Connection"
+
+[node name="HBoxContainer" type="HFlowContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ConnectionSection" unique_id=536756847]
+layout_mode = 2
+
+[node name="URLInput" type="LineEdit" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ConnectionSection/HBoxContainer" unique_id=977595211]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "localhost:3001"
+placeholder_text = "Server URL"
+structured_text_bidi_override = 1
+
+[node name="ConnectButton" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ConnectionSection/HBoxContainer" unique_id=1733571222]
+layout_mode = 2
+text = "Connect"
+
+[node name="HSeparator" type="HSeparator" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ConnectionSection" unique_id=1859200432]
+layout_mode = 2
+
+[node name="UserSection" type="VBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer" unique_id=660957390]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection" unique_id=1931312678]
+layout_mode = 2
+text = "User"
+
+[node name="UsernameInput" type="LineEdit" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection" unique_id=791209852]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "User"
+placeholder_text = "User Name"
+
+[node name="AvatartButtons" type="HFlowContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection" unique_id=1437483610]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
+
+[node name="IconButton1" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=1648219522]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_j6101")
+
+[node name="IconButton2" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=751351392]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_g7mef")
+
+[node name="IconButton3" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=575218694]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_v27p0")
+
+[node name="IconButton4" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=639082048]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_spqll")
+
+[node name="IconButton5" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=2079490942]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_mklja")
+
+[node name="IconButton6" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=1050902196]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_rb0ds")
+
+[node name="IconButton7" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=1036742694]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_f4fr6")
+
+[node name="IconButton8" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=267386977]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_sb62e")
+
+[node name="IconButton9" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=823299176]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_c1l6l")
+
+[node name="IconButton10" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=768517066]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_5uhlx")
+
+[node name="IconButton11" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons" unique_id=316140496]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5nw21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayg2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_insv4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yf6hy")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ut5kd")
+icon = SubResource("AtlasTexture_5equy")
+
+[node name="HSeparator" type="HSeparator" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection" unique_id=1188808921]
+layout_mode = 2
+
+[node name="ChangesSection" type="VBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer" unique_id=589157929]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ChangesSection" unique_id=1154372201]
+layout_mode = 2
+text = "Changes"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ChangesSection" unique_id=927396362]
+layout_mode = 2
+bbcode_enabled = true
+text = "ver 1.01
+- You can now re-join rooms you're already in easier
+- Updated messages to use RichTextLabel (with BBcode)
+- Adjusted user icon position"
+fit_content = true
+
+[node name="HSeparator" type="HSeparator" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ChangesSection" unique_id=330457288]
+layout_mode = 2
+
+[node name="WindowSection" type="VBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer" unique_id=631994820]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/WindowSection" unique_id=104914972]
+layout_mode = 2
+text = "Window"
+
+[node name="HBoxContainer" type="HFlowContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/WindowSection" unique_id=332426662]
+layout_mode = 2
+
+[node name="ClearChatButton" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/WindowSection/HBoxContainer" unique_id=1531196993]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Clear Chat"
+
+[node name="ResetSizeButton" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/WindowSection/HBoxContainer" unique_id=624346742]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Reset Size"
+
+[node name="UIScaleButton" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/WindowSection/HBoxContainer" unique_id=1574807551 node_paths=PackedStringArray("app")]
+layout_mode = 2
+text = "UI Scale: 2x"
+script = ExtResource("10_g7mef")
+app = NodePath("../../../../../../../../../../../../../Connection")
+
+[node name="HSeparator" type="HSeparator" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/WindowSection" unique_id=1647410841]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea" unique_id=1537470463]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/HBoxContainer" unique_id=1978421258]
+layout_mode = 2
+text = "Back"
+
+[node name="ResizeLeft" type="Control" parent="Frame" unique_id=779698592 node_paths=PackedStringArray("app")]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 16.0
+offset_right = 3.0
+offset_bottom = -3.0
+grow_vertical = 2
+script = ExtResource("10_j6101")
+app = NodePath("../../Connection")
+
+[node name="ResizeRight" type="Control" parent="Frame" unique_id=42660986 node_paths=PackedStringArray("app")]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = 16.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("10_j6101")
+app = NodePath("../../Connection")
+scale_direction = 1
+
+[node name="ResizeBottom" type="Control" parent="Frame" unique_id=1485111961 node_paths=PackedStringArray("app")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("10_j6101")
+app = NodePath("../../Connection")
+scale_direction = 3
+
+[node name="NotifSound" type="AudioStreamPlayer" parent="." unique_id=1161771552]
+unique_name_in_owner = true
+stream = ExtResource("12_mklja")
+bus = &"unfocused"
+
+[node name="SendSound" type="AudioStreamPlayer" parent="." unique_id=1629931777]
+unique_name_in_owner = true
+stream = ExtResource("13_rb0ds")
+volume_db = -5.0
+bus = &"chat"
+
+[node name="ReceiveSound" type="AudioStreamPlayer" parent="." unique_id=80827581]
+unique_name_in_owner = true
+stream = ExtResource("14_f4fr6")
+volume_db = -5.0
+bus = &"chat"
+
+[node name="TypingSound" type="AudioStreamPlayer" parent="." unique_id=1312220260]
+unique_name_in_owner = true
+stream = ExtResource("15_rb0ds")
+bus = &"chat"
+
+[connection signal="pressed" from="Frame/WindowContainer/AppBar/MarginContainer/ButtonBar/CanvasButton" to="Frame/WindowContainer/AppZone/MarginContainer/AppArea/DrawingArea" method="toggle_panel"]
+[connection signal="pressed" from="Frame/WindowContainer/AppBar/MarginContainer/ButtonBar/MenuButton" to="Frame" method="toggle_settings_panel"]
+[connection signal="pressed" from="Frame/WindowContainer/AppBar/MarginContainer/ButtonBar/MinimizeButton" to="Frame/WindowContainer/AppBar" method="minimize"]
+[connection signal="pressed" from="Frame/WindowContainer/AppBar/MarginContainer/ButtonBar/CloseButton" to="Connection" method="close_app"]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/AppArea/AuthorContainer/SendButton" to="Connection" method="submit_message"]
+[connection signal="text_changed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ConnectionSection/HBoxContainer/URLInput" to="Connection" method="set_url"]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ConnectionSection/HBoxContainer/ConnectButton" to="Connection" method="connect_to_server"]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/ConnectionSection/HBoxContainer/ConnectButton" to="Frame" method="toggle_settings_panel"]
+[connection signal="text_changed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/UsernameInput" to="Connection" method="set_username"]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton1" to="Connection" method="set_avatar" binds= [0]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton2" to="Connection" method="set_avatar" binds= [1]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton3" to="Connection" method="set_avatar" binds= [2]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton4" to="Connection" method="set_avatar" binds= [3]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton5" to="Connection" method="set_avatar" binds= [4]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton6" to="Connection" method="set_avatar" binds= [5]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton7" to="Connection" method="set_avatar" binds= [6]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton8" to="Connection" method="set_avatar" binds= [7]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton9" to="Connection" method="set_avatar" binds= [8]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton10" to="Connection" method="set_avatar" binds= [9]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/UserSection/AvatartButtons/IconButton11" to="Connection" method="set_avatar" binds= [10]]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/WindowSection/HBoxContainer/ClearChatButton" to="Connection" method="clear_local_chat"]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/SettingsContainer/MarginContainer/SettingsScroll/MarginContainer/VBoxContainer/WindowSection/HBoxContainer/ResetSizeButton" to="Frame/ResizeBottom" method="reset_window_size"]
+[connection signal="pressed" from="Frame/WindowContainer/AppZone/MarginContainer/SettingsArea/HBoxContainer/BackButton" to="Frame" method="toggle_settings_panel"]
