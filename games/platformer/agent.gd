@@ -62,7 +62,7 @@ func flip(input_axis: Vector2):
 func _physics_process(delta):
 	frame_count_60_max += 1
 	
-	if is_me and drawing_area.visible:
+	if is_me and drawing_area and drawing_area.visible:
 		move(delta)
 		apply_gravity(delta)
 		move_and_slide()

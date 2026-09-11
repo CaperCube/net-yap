@@ -18,7 +18,7 @@ config/name="NetYap"
 config/description="One app for all your networked yapping needs!"
 config/version="1.03"
 run/main_scene="uid://bmvcb3d724jqm"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://cu8323begur40"
 
 [display]
